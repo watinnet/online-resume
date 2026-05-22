@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Profile - Thawatchai Nakyai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Using Prompt font for readability and a warm, professional feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* =========================================
+           1. CORE SETUP & RESET
+        ========================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* Warm off-white background */
+            background-color: #F8F6F0; 
+            display: grid;
+            gap: 40px;
+            grid-template-columns: 1fr;
+            min-height: 100vh;
+            padding: 40px 20px;
+            place-items: center;
+            font-family: 'Prompt', sans-serif;
+            color: #334155;
+        }
+
+        .slide-container {
+            align-items: center;
+            background-color: #FFFFFF;
+            border-radius: 24px;
+            box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            padding: 60px;
+            position: relative;
+            
+            /* Responsive Width and Height */
+            width: 100%;
+            max-width: 1280px;
+            min-height: 720px;
+            border: 1px solid #F1F5F9;
+        }
+
+        /* Background Design - Subtle gradient blobs for a modern touch */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: -150px;
+            right: -150px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(217, 119, 6, 0.05) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        
+        .slide-container::after {
+            content: '';
+            position: absolute;
+            bottom: -150px;
+            left: -150px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(2, 132, 199, 0.04) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .slide-container > * {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        /* =========================================
+           2. TYPOGRAPHY & INLINE STYLE REPLACEMENTS
+        ========================================= */
+        h1, h2, h3, h4 {
+            color: #0F172A; /* Deep Navy for professional contrast */
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        /* Title Slide Classes */
+        .greeting { color: #D97706; font-size: 48px; margin-bottom: 10px; }
+        .main-name { font-size: 80px; margin-bottom: 20px; }
+        .role-subtitle { font-size: 32px; color: #0F172A; font-weight: 500; }
+        .intro-text { font-size: 22px; }
+        .title-divider { width: 60px; height: 4px; background: #0284C7; margin: 40px auto; }
+        
+        .profile-pic-wrapper {
+            width: 220px; 
+            height: 220px; 
+            margin: 0 auto 30px auto; 
+            border-radius: 50%; 
+            overflow: hidden; 
+            border: 8px solid #F8FAFC; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .slide-title {
+            font-size: 42px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            text-align: left;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        /* Title underline - warm gold/orange accent */
+        .slide-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background-color: #D97706; 
+            border-radius: 2px;
+        }
+
+        .slide-title.center {
+            text-align: center;
+        }
+        .slide-title.center::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        h3 { font-size: 28px; margin-bottom: 16px; color: #1E293B; }
+        
+        p, li, .subtitle {
+            font-size: 20px;
+            line-height: 1.6;
+            color: #475569;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            color: #64748B;
+            margin-top: 15px;
+            font-weight: 400;
+        }
+
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .text-highlight {
+            color: #D97706;
+            font-weight: 500;
+        }
+
+        /* =========================================
+           3. LAYOUTS
+        ========================================= */
+        /* Title Layout */
+        .title-layout {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .split-layout {
+            display: flex;
+            flex-direction: row;
+            gap: 60px;
+        }
+
+        /* Rounded Image Layout */
+        .rounded-image-layout {
+            align-items: center;
+        }
+        .rounded-image-layout .image-wrapper {
+            border-radius: 50%;
+            height: 420px;
+            width: 420px;
+            margin: 0 auto;
+            overflow: hidden;
+            border: 8px solid #F8FAFC;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+        .rounded-image-layout .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Highlight Numbers Layout */
+        .highlight-numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+            align-items: center;
+            height: 100%;
+        }
+        .number-card {
+            background: #FDFBF7;
+            padding: 50px 30px;
+            border-radius: 20px;
+            border: 1px solid #F1F5F9;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        .number-card:hover {
+            transform: translateY(-5px);
+        }
+        .number-card .number {
+            font-size: 80px;
+            font-weight: 700;
+            color: #D97706;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        .number-card .number-label {
+            font-size: 22px;
+            font-weight: 500;
+            color: #1E293B;
+        }
+
+        /* Tiled Text With Icons */
+        .tiled-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            align-items: stretch;
+            height: 100%;
+        }
+        .tile {
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            transition: box-shadow 0.3s ease;
+        }
+        .tile:hover {
+            box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+        }
+        .tile .icon {
+            width: 70px;
+            height: 70px;
+            background-color: #FDFBF7;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #0284C7; /* Blue accent for tech */
+            margin-bottom: 24px;
+        }
+        .tile p {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        /* Timeline Layout */
+        .timeline-layout {
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
+            position: relative;
+            height: 100%;
+            padding: 40px 0;
+            min-height: 350px;
+        }
+        .timeline-line {
+            background-color: #E2E8F0;
+            height: 4px;
+            left: 5%;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 90%;
+            z-index: 0;
+        }
+        .timeline-item {
+            position: relative;
+            text-align: center;
+            width: 25%;
+            z-index: 1;
+        }
+        .timeline-item::after {
+            background-color: #FFFFFF;
+            border: 4px solid #D97706;
+            border-radius: 50%;
+            content: '';
+            height: 24px;
+            left: 50%;
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 24px;
+            z-index: 2;
+        }
+        .timeline-item .content-wrapper {
+            position: absolute;
+            width: 100%;
+            left: 0;
+            padding: 0 15px;
+        }
+        .timeline-item:nth-child(odd) .content-wrapper {
+            bottom: 50%;
+            margin-bottom: 35px;
+        }
+        .timeline-item:nth-child(even) .content-wrapper {
+            top: 50%;
+            margin-top: 35px;
+        }
+        .timeline-item h3 {
+            font-size: 22px;
+            color: #0F172A;
+            margin-bottom: 8px;
+        }
+        .timeline-item .year {
+            font-size: 16px;
+            font-weight: 600;
+            color: #D97706;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .timeline-item p {
+            font-size: 16px;
+            line-height: 1.4;
+        }
+
+        /* Tiled Images */
+        .image-tile {
+            flex: 1;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+        }
+        .image-tile .image-wrapper {
+            height: 240px;
+            margin-bottom: 24px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+        .image-tile .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Styled Bullet Points */
+        .bullet-list {
+            width: 100%;
+        }
+        .bullet-list ul {
+            list-style: none;
+        }
+        .bullet-list li {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 35px;
+            font-size: 22px;
+        }
+        .bullet-list i {
+            position: absolute;
+            left: 0;
+            top: 4px;
+            font-size: 32px;
+            color: #0284C7;
+            background: #F0F9FF;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+        .bullet-list li strong {
+            color: #0F172A;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* Q&A Layout */
+        .qa-layout {
+            text-align: center;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .qa-layout h2 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #0F172A;
+        }
+        .qa-layout .contact-info {
+            background: #FDFBF7;
+            padding: 40px;
+            border-radius: 24px;
+            margin-top: 50px;
+            border: 1px solid #E2E8F0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+        }
+        .qa-layout .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 24px;
+            color: #334155;
+            margin-bottom: 20px;
+        }
+        .qa-layout .contact-item:last-child {
+            margin-bottom: 0;
+        }
+        .qa-layout .contact-item i {
+            color: #D97706;
+            font-size: 28px;
+            width: 35px;
+            text-align: center;
+        }
+        .qr-box {
+            background: #FFFFFF;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            text-align: center;
+            border: 1px solid #E2E8F0;
+        }
+        .qr-box img {
+            width: 150px;
+            height: 150px;
+            border-radius: 8px;
+        }
+
+        /* =========================================
+           4. RESPONSIVE DESIGN (Media Queries)
+        ========================================= */
+
+        /* Tablets and smaller desktops */
+        @media (max-width: 1024px) {
+            .slide-container {
+                padding: 40px;
+                min-height: auto; /* Allow content to dictate height */
+            }
+            .two-column, .split-layout {
+                gap: 40px;
+            }
+            h1 { font-size: 48px; }
+            .slide-title { font-size: 36px; }
+            .greeting { font-size: 36px; }
+            .main-name { font-size: 60px; }
+            .qa-layout h2 { font-size: 48px; }
+        }
+
+        /* Mobile Devices */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+            .slide-container {
+                padding: 30px 20px;
+                border-radius: 16px;
+            }
+            
+            /* Text resizing for mobile */
+            .greeting { font-size: 28px; }
+            .main-name { font-size: 42px; }
+            .role-subtitle { font-size: 22px; }
+            .intro-text, p, li, .subtitle { font-size: 16px; line-height: 1.5; }
+            h3 { font-size: 22px; }
+            
+            /* Center slide titles on mobile */
+            .slide-title { font-size: 28px; text-align: center; margin-bottom: 30px; }
+            .slide-title::after { left: 50%; transform: translateX(-50%); }
+            
+            /* Grids to single column stack */
+            .two-column, .highlight-numbers-grid, .tiled-content, .split-layout {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+            }
+            
+            /* Image adjustments */
+            .rounded-image-layout .image-wrapper {
+                width: 250px;
+                height: 250px;
+            }
+            .profile-pic-wrapper {
+                width: 160px;
+                height: 160px;
+            }
+
+            /* Timeline Mobile Fix - Change horizontal to vertical */
+            .timeline-layout {
+                flex-direction: column;
+                padding-left: 20px; /* Space for line on the left */
+                gap: 30px;
+            }
+            .timeline-line {
+                width: 4px;
+                height: 100%;
+                left: 10px; /* Line stays on the left */
+                top: 0;
+                transform: none;
+            }
+            .timeline-item {
+                width: 100%;
+                text-align: left;
+                padding-left: 30px; /* Offset text from line */
+            }
+            .timeline-item::after {
+                left: 10px;
+                top: 0;
+                transform: translateX(-50%);
+            }
+            .timeline-item .content-wrapper {
+                position: relative;
+                top: auto !important;
+                bottom: auto !important;
+                margin: 0 !important;
+                padding: 0;
+            }
+
+            /* Bullet points adjust for mobile */
+            .bullet-list li {
+                text-align: left;
+                padding-left: 55px;
+                font-size: 18px;
+            }
+            
+            /* Q&A & Contact Layout */
+            .qa-layout h2 { font-size: 32px; }
+            .qa-layout .contact-info {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+                padding: 30px 20px;
+            }
+            .qa-layout .contact-item {
+                justify-content: center;
+                font-size: 18px;
+            }
+            .qr-box {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Language switcher at top right -->
+<div class="lang-container">
+  <span class="lang-icon">🌐</span>
+  <span class="lang-text">Language: </span>
+  <!-- คลิกแล้วจะกลับมาที่หน้าแรก (ภาษาไทย) -->
+  <a href="index.html" class="lang-link">TH</a>
+  <span class="lang-text" style="margin-left: 5px;"> | <b>EN</b></span>
+</div>
+
+<!-- CSS (ใช้ตัวเดียวกันเพื่อให้ดีไซน์เหมือนกันทั้งสองหน้า) -->
+<style>
+  .lang-container {
+  position: absolute;
+  top: 20px;
+  left: 50%; /* ขยับมาเริ่มต้นที่กึ่งกลางจอ */
+  transform: translateX(-50%); /* ดึงตัวกล่องกลับมาทางซ้ายครึ่งหนึ่งเพื่อให้กึ่งกลางเป๊ะพอดี */
+  display: flex;
+  align-items: center;
+  font-family: sans-serif;
+  font-size: 14px;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 5px 15px;
+  border-radius: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 999;
+  }
+  .lang-icon {
+    margin-right: 5px;
+    font-size: 16px;
+  }
+  .lang-link {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 5px;
+  }
+  .lang-link:hover {
+    text-decoration: underline;
+  }
+</style>
+
+
+    <!-- Slide 1: Title_Slide -->
+    <div class="slide-container" id="slide1">
+        <div class="title-layout">
+            <div class="profile-pic-wrapper">
+                <!-- User's actual profile picture -->
+                <img src="https://media.licdn.com/dms/image/v2/D5603AQHHbHrUH8o4Ng/profile-displayphoto-crop_800_800/B56ZqB2fETIsAI-/0/1763115137456?e=1781136000&v=beta&t=v6EGWsRh536ushydG4XL-W6L5VFrbO3FvCvGw_dPHyk" alt="Thawatchai Nakyai" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <h1 class="greeting">Hello, I am</h1>
+            <h1 class="main-name">Thawatchai Nakyai</h1>
+            <p class="role-subtitle">Strategic IT & DX Manager</p>
+            <div class="title-divider"></div>
+            <p class="intro-text">A Digital Transformation leader passionate about reshaping organizational operations through technology.<br>Nice to meet you and ready to collaborate.</p>
+        </div>
+    </div>
+
+    <!-- Slide 2: Rounded_Image_and_Text -->
+    <div class="slide-container" id="slide2">
+        <h2 class="slide-title">Professional Summary</h2>
+        <div class="content-area">
+            <div class="two-column rounded-image-layout">
+                <div>
+                    <div class="image-wrapper">
+                        <!-- Professional Executive Image -->
+                        <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?q=80&w=800&auto=format&fit=crop" alt="Professional Executive">
+                    </div>
+                </div>
+                <div>
+                    <h3 style="font-size: 32px; line-height: 1.4;">Over 23 Years of Driving Organizations Forward<br>with <span class="text-highlight">Technology</span></h3>
+                    <p style="margin-top: 24px;">
+                        I have over 23 years of experience as an IT and <strong>Digital Transformation (DX)</strong> leader, successfully aligning technology adoption with business goals.
+                    </p>
+                    <p style="margin-top: 20px;">
+                        I specialize in implementing <strong>ERP systems (Dynamics 365)</strong>, utilizing <strong>Low-Code platforms (Power Platform)</strong>, RPA, and <strong> Business Intelligence </strong> to reduce operational costs, minimize manual paperwork, and create long-term business value.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Highlighted_Numbers -->
+    <div class="slide-container" id="slide3">
+        <h2 class="slide-title">Key Achievements</h2>
+        <div class="content-area">
+            <div class="highlight-numbers-grid">
+                <div class="number-card">
+                    <div class="number">23+</div>
+                    <div class="number-label">Years of Experience in<br>IT & DX Management</div>
+                    <p style="font-size: 16px; margin-top: 15px; color: #64748B;">Experience in managing Enterprise systems and leading cross-functional teams.</p>
+                </div>
+                <div class="number-card">
+                    <div class="number">300+</div>
+                    <div class="number-label">Hours Saved Per Month<br>with RPA & Automation</div>
+                    <p style="font-size: 16px; margin-top: 15px; color: #64748B;">Reduced manual workloads, allowing teams to focus more on strategic tasks.</p>
+                </div>
+                <div class="number-card">
+                    <div class="number">70%</div>
+                    <div class="number-label">Reduction in Development Time<br>with Low-Code Platforms</div>
+                    <p style="font-size: 16px; margin-top: 15px; color: #64748B;">Modernized legacy systems for faster business response.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Tiled_Text_With_Icons -->
+    <div class="slide-container" id="slide4">
+        <h2 class="slide-title">Core Competencies</h2>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-rocket"></i></div>
+                    <h3>Digital Transformation</h3>
+                    <p>Driving full-scale digital transformation by integrating AI (Copilot, Gemini), RPA, and Power Platform to build automated workflows and optimize operational efficiency.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-sitemap"></i></div>
+                    <h3>Enterprise Systems (ERP)</h3>
+                    <p>Expert in managing end-to-end ERP implementations, particularly Microsoft Dynamics 365 F&O, and CRM systems for seamless inter-departmental data integration.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-chart-pie"></i></div>
+                    <h3>IT Strategy & Data Analytics</h3>
+                    <p>Strategic IT planning, budget management, and deep data analytics via Power BI to create executive dashboards for data-driven business decisions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Timeline -->
+    <div class="slide-container" id="slide5">
+        <h2 class="slide-title">Career Journey</h2>
+        <div class="content-area">
+            <div class="timeline-layout">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-item">
+                    <div class="content-wrapper">
+                        <span class="year">2002 - 2008</span>
+                        <h3>Software Developer</h3>
+                        <p style="font-size: 14px; color: #64748B; font-weight: 500;">Chaiyo-AA & Hitachi Transport</p>
+                        <p style="margin-top: 10px;">Started by developing core business systems such as full-scale WMS, HR, and Fleet Management systems.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="content-wrapper">
+                        <span class="year">2008 - 2018</span>
+                        <h3>Asst. Manager IT</h3>
+                        <p style="font-size: 14px; color: #64748B; font-weight: 500;">Rieckermann (Thailand)</p>
+                        <p style="margin-top: 10px;">Led software engineering teams, implemented CRM systems, and developed IT Service Management (SLA) systems.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="content-wrapper">
+                        <span class="year">2018 - 2025</span>
+                        <h3>IT & DX Manager</h3>
+                        <p style="font-size: 14px; color: #64748B; font-weight: 500;">Hitachi Construction Machinery (Thailand)</p>
+                        <p style="margin-top: 10px;">Spearheaded corporate-wide DX strategies, managed D365 F&O projects, established data analytics frameworks, and oversaw IT Systems.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="content-wrapper">
+                        <span class="year">2026 - Present</span>
+                        <h3>Senior Manager, Digital</h3>
+                        <p style="font-size: 14px; color: #64748B; font-weight: 500;">Leadway Construction and mining</p>
+                        <p style="margin-top: 10px;">Set up completely new IT infrastructure, managed IT budgets, and delivered executive data analytics via Power BI.</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Tiled_Images -->
+    <div class="slide-container" id="slide6">
+        <h2 class="slide-title">Technology Stack</h2>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="image-tile">
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop" alt="AI and Cloud Network">
+                    </div>
+                    <h3 style="font-size: 24px;">AI & Power Platform</h3>
+                    <p style="font-size: 16px;">Power Apps, Power Automate, Power BI, M365, as well as Generative AI tools like Copilot and Google Gemini.</p>
+                </div>
+                <div class="image-tile">
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800&auto=format&fit=crop" alt="Server and Infrastructure">
+                    </div>
+                    <h3 style="font-size: 24px;">Infrastructure & Security</h3>
+                    <p style="font-size: 16px;">Server OS, Virtualization (VMware), Network (Firewall, VLAN, WiFi), Cybersecurity, and Backup system design.</p>
+                </div>
+                <div class="image-tile">
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop" alt="Coding and Development">
+                    </div>
+                    <h3 style="font-size: 24px;">Software & Database</h3>
+                    <p style="font-size: 16px;">Web/Mobile App Development (PHP, Node JS, Swift) and Database Management (MS SQL, MySQL, MongoDB).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Styled_Bullet_Points -->
+    <div class="slide-container" id="slide7">
+        <h2 class="slide-title">Education & Core Skills</h2>
+        <div class="content-area split-layout">
+            <div class="bullet-list" style="flex: 1;">
+                <h3 style="color: #D97706; margin-bottom: 30px; font-size: 24px;">Education</h3>
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <strong>Bachelor's Degree in Computer Engineering</strong>
+                        Rajamangala University of Technology Thanyaburi (RMUTT)
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-certificate"></i>
+                        <strong>High Vocational Certificate in Computer Technology</strong>
+                        Rajamangala University of Technology Lanna, Tak
+                    </li>
+                </ul>
+            </div>
+            <div class="bullet-list" style="flex: 1;">
+                <h3 style="color: #D97706; margin-bottom: 30px; font-size: 24px;">Leadership & Soft Skills</h3>
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-users-gear"></i>
+                        <strong>Leadership & Teamwork</strong>
+                        Strong leadership skills with the ability to manage and drive cross-functional teams to achieve organizational goals.
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-comments"></i>
+                        <strong>Effective Communication</strong>
+                        Able to communicate and translate complex technical concepts into easily understandable terms for both executives and general staff.
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-brain"></i>
+                        <strong>Critical Thinking & Time Management</strong>
+                        Strong analytical thinking and problem-solving skills, capable of managing projects within strict timelines and budgets.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Q&A -->
+    <div class="slide-container" id="slide8">
+        <div class="qa-layout">
+            <h2>Ready to Create<br>Success Together</h2>
+            <p style="font-size: 20px; color: #64748B; margin-top: 20px;">Thank you for your interest. If you'd like to discuss and exchange visions,<br>please feel free to reach out via the channels below.</p>
+            
+            <div class="contact-info">
+                <div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+66 80-995-8086</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>watinnet@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-brands fa-linkedin"></i>
+                        <span>linkedin.com/in/thawatchai-nakyai-5a2754138</span>
+                    </div>
+                </div>
+                <div class="qr-box">
+                    <!-- QR Code linking to LinkedIn via API -->
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.linkedin.com/in/thawatchai-nakyai-5a2754138" alt="LinkedIn QR Code">
+                    <p style="font-size: 16px; margin-top: 10px; color: #64748B; font-weight: 500;">Scan to Connect</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
